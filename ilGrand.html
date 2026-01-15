@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИЛ ГРАНД - Технические испытания и сертификация</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark: #000000;
+            --primary-purple: #7B2CBF;
+            --secondary-purple: #9D4EDD;
+            --light-purple: #E0AAFF;
+            --white: #FFFFFF;
+            --red: #FF5252;
+            --green: #4CAF50;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 20px;
+        }
+
+        /* Интенсивный анимированный переливающийся фон */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: 
+                linear-gradient(-45deg, 
+                    #000000,
+                    #0a0014,
+                    #140028,
+                    #1e003c,
+                    #280050,
+                    #320064,
+                    #3c0078,
+                    #46008c,
+                    #5000a0,
+                    #5a00b4,
+                    #6400c8,
+                    #6e00dc,
+                    #7800f0);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            filter: blur(0px);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(123, 44, 191, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(224, 170, 255, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 30% 70%, rgba(123, 44, 191, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(157, 78, 221, 0.25) 0%, transparent 50%);
+            animation: pulseOverlay 10s ease-in-out infinite alternate;
+        }
+
+        /* Эффект частиц */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: floatParticle 20s infinite linear;
+        }
+
+        .particle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: 5%;
+            left: 5%;
+            background: radial-gradient(circle, rgba(123, 44, 191, 0.25), transparent 70%);
+            animation-delay: 0s;
+            animation-duration: 25s;
+            box-shadow: 0 0 100px rgba(123, 44, 191, 0.4);
+        }
+
+        .particle:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            top: 60%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.2), transparent 70%);
+            animation-delay: 5s;
+            animation-duration: 20s;
+            box-shadow: 0 0 80px rgba(157, 78, 221, 0.3);
+        }
+
+        .particle:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            bottom: 20%;
+            left: 20%;
+            background: radial-gradient(circle, rgba(224, 170, 255, 0.15), transparent 70%);
+            animation-delay: 10s;
+            animation-duration: 30s;
+            box-shadow: 0 0 60px rgba(224, 170, 255, 0.2);
+        }
+
+        .particle:nth-child(4) {
+            width: 150px;
+            height: 150px;
+            top: 20%;
+            right: 20%;
+            background: radial-gradient(circle, rgba(123, 44, 191, 0.2), transparent 70%);
+            animation-delay: 3s;
+            animation-duration: 22s;
+            box-shadow: 0 0 40px rgba(123, 44, 191, 0.3);
+        }
+
+        .particle:nth-child(5) {
+            width: 100px;
+            height: 100px;
+            bottom: 10%;
+            right: 30%;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.15), transparent 70%);
+            animation-delay: 7s;
+            animation-duration: 18s;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.2);
+        }
+
+        /* Эффект световых лучей */
+        .light-rays {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ray {
+            position: absolute;
+            width: 2px;
+            height: 200%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            animation: rayMove 15s infinite linear;
+        }
+
+        .ray:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .ray:nth-child(2) {
+            left: 30%;
+            animation-delay: 5s;
+            animation-duration: 25s;
+        }
+
+        .ray:nth-child(3) {
+            left: 50%;
+            animation-delay: 10s;
+            animation-duration: 18s;
+        }
+
+        .ray:nth-child(4) {
+            left: 70%;
+            animation-delay: 15s;
+            animation-duration: 22s;
+        }
+
+        .ray:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+            animation-duration: 30s;
+        }
+
+        /* Пульсирующие круги */
+        .pulse-circles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            animation: pulseCircle 8s infinite ease-in-out;
+        }
+
+        .pulse-circle:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s;
+        }
+
+        .pulse-circle:nth-child(2) {
+            width: 700px;
+            height: 700px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1s;
+        }
+
+        .pulse-circle:nth-child(3) {
+            width: 900px;
+            height: 900px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        body {
+            background-color: transparent;
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, 
+                rgba(0, 0, 0, 0.9), 
+                rgba(10, 0, 20, 0.8));
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-purple);
+            box-shadow: 0 5px 30px rgba(123, 44, 191, 0.5);
+            backdrop-filter: blur(15px);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 
+                0 5px 20px rgba(123, 44, 191, 0.7),
+                0 0 50px rgba(123, 44, 191, 0.5);
+            animation: rotateLogo 20s linear infinite;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--white), var(--light-purple), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(123, 44, 191, 0.5);
+            position: relative;
+            animation: textShimmer 3s ease-in-out infinite alternate;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--primary-purple), var(--secondary-purple), transparent);
+            border-radius: 3px;
+            animation: lineFlow 3s linear infinite;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .tab-btn {
+            background: linear-gradient(145deg, 
+                rgba(123, 44, 191, 0.3), 
+                rgba(123, 44, 191, 0.1));
+            color: var(--light-purple);
+            border: 2px solid rgba(123, 44, 191, 0.7);
+            padding: 18px 35px;
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: buttonPulse 4s infinite;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            background: linear-gradient(145deg, 
+                rgba(123, 44, 191, 0.4), 
+                rgba(123, 44, 191, 0.2));
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(123, 44, 191, 0.5),
+                0 0 50px rgba(123, 44, 191, 0.4);
+            border-color: var(--primary-purple);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            color: var(--white);
+            box-shadow: 
+                0 15px 35px rgba(123, 44, 191, 0.6),
+                0 0 60px rgba(123, 44, 191, 0.5);
+            border-color: transparent;
+            animation: activeButtonGlow 2s infinite alternate;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: contentAppear 0.8s ease-out;
+            background: linear-gradient(145deg, 
+                rgba(30, 30, 30, 0.8), 
+                rgba(20, 20, 20, 0.9));
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(123, 44, 191, 0.4);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.8),
+                inset 0 0 30px rgba(123, 44, 191, 0.1);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-purple), 
+                var(--secondary-purple), 
+                var(--light-purple),
+                var(--primary-purple));
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            background-size: 200% 100%;
+            animation: gradientFlow 3s linear infinite;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tab 1 - Services */
+        .company-info {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(123, 44, 191, 0.3);
+        }
+
+        .company-info h2 {
+            color: var(--light-purple);
+            font-size: 34px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary-purple), var(--secondary-purple), var(--light-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        .company-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-purple), transparent);
+            border-radius: 3px;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, 
+                rgba(40, 40, 40, 0.7), 
+                rgba(20, 20, 20, 0.8));
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .service-card:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .service-card:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .service-card:nth-child(4) {
+            animation-delay: 3s;
+        }
+
+        .service-card:nth-child(5) {
+            animation-delay: 4s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(123, 44, 191, 0.15), 
+                transparent 30%);
+            z-index: -1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(123, 44, 191, 0.5),
+                0 0 60px rgba(123, 44, 191, 0.4);
+            border-color: var(--primary-purple);
+            animation: none;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-purple), var(--secondary-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light-purple);
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.6s ease-out;
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, 
+                rgba(30, 30, 30, 0.95), 
+                rgba(10, 10, 10, 0.97));
+            border-radius: var(--border-radius);
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--primary-purple);
+            box-shadow: 
+                0 25px 60px rgba(123, 44, 191, 0.7),
+                inset 0 0 40px rgba(123, 44, 191, 0.2);
+            animation: modalAppear 0.7s ease-out;
+            backdrop-filter: blur(25px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(123, 44, 191, 0.15) 0%, transparent 70%);
+            animation: rotate 25s linear infinite;
+            z-index: -1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-header h3 {
+            color: var(--light-purple);
+            font-size: 28px;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--light-purple);
+            font-size: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(123, 44, 191, 0.3);
+        }
+
+        .close-btn:hover {
+            color: var(--white);
+            background: rgba(123, 44, 191, 0.5);
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+            box-shadow: 0 15px 30px rgba(123, 44, 191, 0.5);
+            position: relative;
+            z-index: 2;
+            animation: phonePulse 2s infinite alternate;
+        }
+
+        .phone-icon {
+            background-color: var(--white);
+            color: var(--primary-purple);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .order-form {
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-purple);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(123, 44, 191, 0.6);
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            font-size: 16px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 20px rgba(123, 44, 191, 0.7);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            color: var(--white);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 15px 30px rgba(123, 44, 191, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: buttonShimmer 3s infinite;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(123, 44, 191, 0.7),
+                0 0 60px rgba(123, 44, 191, 0.6);
+        }
+
+        /* Tab 2 - Contacts */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid;
+            animation: statusPulse 3s infinite;
+        }
+
+        .status.closed {
+            background: rgba(255, 82, 82, 0.2);
+            border-color: var(--red);
+            color: var(--red);
+            box-shadow: 0 8px 20px rgba(255, 82, 82, 0.3);
+        }
+
+        .status.open {
+            background: rgba(76, 175, 80, 0.25);
+            border-color: var(--green);
+            color: var(--green);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .status i {
+            font-size: 20px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, 
+                rgba(40, 40, 40, 0.7), 
+                rgba(20, 20, 20, 0.8));
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 8s ease-in-out infinite;
+        }
+
+        .contact-card:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(123, 44, 191, 0.4);
+            border-color: rgba(123, 44, 191, 0.7);
+        }
+
+        .contact-card h3 {
+            color: var(--light-purple);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .contact-card p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-card a {
+            color: var(--light-purple);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary-purple);
+            text-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+        }
+
+        .contact-card a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-purple);
+            transition: width 0.3s ease;
+        }
+
+        .contact-card a:hover::after {
+            width: 100%;
+        }
+
+        /* Tab 3 - Team */
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background: linear-gradient(145deg, 
+                rgba(40, 40, 40, 0.7), 
+                rgba(20, 20, 20, 0.8));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: teamFloat 10s ease-in-out infinite;
+        }
+
+        .team-member:nth-child(2) {
+            animation-delay: 3s;
+        }
+
+        .team-member:nth-child(3) {
+            animation-delay: 6s;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, 
+                rgba(123, 44, 191, 0.15), 
+                transparent 50%);
+            z-index: -1;
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(123, 44, 191, 0.5),
+                0 0 60px rgba(123, 44, 191, 0.4);
+            border-color: var(--primary-purple);
+            animation: none;
+        }
+
+        .member-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: var(--white);
+            box-shadow: 
+                0 15px 30px rgba(123, 44, 191, 0.5),
+                0 0 40px rgba(123, 44, 191, 0.4);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .member-icon {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 
+                0 20px 40px rgba(123, 44, 191, 0.7),
+                0 0 60px rgba(123, 44, 191, 0.6);
+        }
+
+        .member-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light-purple);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, 
+                rgba(0, 0, 0, 0.95), 
+                rgba(10, 0, 20, 0.85));
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 2px solid var(--primary-purple);
+            box-shadow: 0 -5px 30px rgba(123, 44, 191, 0.5);
+            backdrop-filter: blur(15px);
+            position: relative;
+            animation: slideUp 1s ease-out;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-purple), 
+                var(--secondary-purple), 
+                var(--light-purple),
+                var(--primary-purple));
+            background-size: 200% 100%;
+            animation: gradientFlow 3s linear infinite;
+        }
+
+        .copyright {
+            color: var(--light-purple);
+            font-size: 16px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Real-time clock */
+        .current-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 15px;
+            font-size: 16px;
+            color: var(--light-purple);
+            background: rgba(123, 44, 191, 0.2);
+            padding: 5px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(123, 44, 191, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Анимации */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulseOverlay {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(60px, 20px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 40px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        @keyframes rayMove {
+            0% {
+                opacity: 0;
+                transform: translateY(-100%) rotate(0deg);
+            }
+            10% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100%) rotate(10deg);
+            }
+        }
+
+        @keyframes pulseCircle {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            50% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(123, 44, 191, 0.5));
+            }
+            100% {
+                filter: drop-shadow(0 0 20px rgba(123, 44, 191, 0.8));
+            }
+        }
+
+        @keyframes rotateLogo {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes lineFlow {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 10px 25px rgba(123, 44, 191, 0.3),
+                    0 0 40px rgba(123, 44, 191, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 10px 30px rgba(123, 44, 191, 0.5),
+                    0 0 50px rgba(123, 44, 191, 0.4);
+            }
+        }
+
+        @keyframes activeButtonGlow {
+            0% {
+                box-shadow: 
+                    0 15px 35px rgba(123, 44, 191, 0.6),
+                    0 0 60px rgba(123, 44, 191, 0.5);
+            }
+            100% {
+                box-shadow: 
+                    0 15px 40px rgba(123, 44, 191, 0.8),
+                    0 0 80px rgba(123, 44, 191, 0.7);
+            }
+        }
+
+        @keyframes contentAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(123, 44, 191, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(123, 44, 191, 0.8);
+            }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) rotate(-5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes phonePulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 15px 30px rgba(123, 44, 191, 0.5);
+            }
+            100% {
+                transform: scale(1.05);
+                box-shadow: 0 20px 40px rgba(123, 44, 191, 0.7);
+            }
+        }
+
+        @keyframes buttonShimmer {
+            0%, 100% {
+                box-shadow: 0 15px 30px rgba(123, 44, 191, 0.5);
+            }
+            50% {
+                box-shadow: 0 15px 35px rgba(123, 44, 191, 0.7);
+            }
+        }
+
+        @keyframes statusPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes teamFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+            66% {
+                transform: translateY(5px) rotate(-1deg);
+            }
+        }
+
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tab-btn {
+                min-width: 100%;
+            }
+            
+            .tab-content {
+                padding: 25px;
+            }
+            
+            .modal-content {
+                padding: 25px;
+                width: 95%;
+            }
+            
+            .phone-number {
+                font-size: 22px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .status {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+            
+            .particle:nth-child(1),
+            .particle:nth-child(2),
+            .particle:nth-child(3),
+            .particle:nth-child(4),
+            .particle:nth-child(5) {
+                display: none;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Интенсивный анимированный фон -->
+    <div class="animated-bg"></div>
+    <div class="bg-overlay"></div>
+    
+    <!-- Частицы -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Световые лучи -->
+    <div class="light-rays">
+        <div class="ray"></div>
+        <div class="ray"></div>
+        <div class="ray"></div>
+        <div class="ray"></div>
+        <div class="ray"></div>
+    </div>
+    
+    <!-- Пульсирующие круги -->
+    <div class="pulse-circles">
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="content-wrapper">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">ИЛ</div>
+                    <div class="logo-text" style="background-size: 200% auto;">ИЛ ГРАНД</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab1">Услуги и цены</button>
+                <button class="tab-btn" data-tab="tab2">Контакты</button>
+                <button class="tab-btn" data-tab="tab3">Наша команда</button>
+            </div>
+
+            <!-- Tab 1 - Services -->
+            <div id="tab1" class="tab-content active">
+                <div class="company-info">
+                    <h2 style="background-size: 200% auto;">О компании</h2>
+                    <p>«ИЛ ГРАНД» (ООО «Испытательная лаборатория «Гранд») — это санкт-петербургская компания, специализирующаяся на технических испытаниях, исследованиях и сертификации продукции, но также под «Грандом» могут подразумеваться отели (Grand Hotel Moika 22), транспорт («Гранд Экспресс») или даже испанский титул знати.</p>
+                </div>
+
+                <h2 style="color: var(--light-purple); margin-bottom: 25px; font-size: 28px; text-shadow: 0 2px 15px rgba(0,0,0,0.7);">Наши услуги</h2>
+                <div class="services-list">
+                    <div class="service-card" data-service="Обследование здания">
+                        <div class="service-title">Обследование здания</div>
+                        <p>Комплексное обследование строительных конструкций и инженерных систем зданий и сооружений.</p>
+                        <div class="service-price">Цена: по договоренности</div>
+                    </div>
+
+                    <div class="service-card" data-service="Испытание наружных пожарных лестниц">
+                        <div class="service-title">Испытание наружных пожарных лестниц (вертикальных и маршевых) на нормативную нагрузку</div>
+                        <p>Проверка прочности и надежности пожарных лестниц в соответствии с нормативными требованиями.</p>
+                        <div class="service-price">Цена: 850 ₽ / м²</div>
+                    </div>
+
+                    <div class="service-card" data-service="Испытание ограждений кровли">
+                        <div class="service-title">Испытание ограждений кровли на нормативную нагрузку с установкой бирок</div>
+                        <p>Тестирование ограждений кровли на соответствие нормам безопасности с установкой контрольных бирок.</p>
+                        <div class="service-price">Цена: 80 ₽ / м²</div>
+                    </div>
+
+                    <div class="service-card" data-service="Испытание сварных соединений">
+                        <div class="service-title">Испытание сварных соединений неразрушающим ультразвуковым методом</div>
+                        <p>Контроль качества сварных швов с помощью современного ультразвукового оборудования.</p>
+                        <div class="service-price">Цена: 1 300 ₽ / м²</div>
+                    </div>
+
+                    <div class="service-card" data-service="Испытание буронабивных свай">
+                        <div class="service-title">Испытание буронабивных свай на сплошность неразрушающим методом SIT</div>
+                        <p>Проверка целостности и качества буронабивных свай современным неразрушающим методом.</p>
+                        <div class="service-price">Цена: 2 000–3 500 ₽ / м</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 - Contacts -->
+            <div id="tab2" class="tab-content">
+                <h2 style="color: var(--light-purple); margin-bottom: 25px; font-size: 28px; text-shadow: 0 2px 15px rgba(0,0,0,0.7);">Контактная информация</h2>
+                
+                <div class="status" id="statusIndicator">
+                    <!-- Статус будет загружен через JavaScript -->
+                    <i class="fas fa-clock"></i>
+                    <span id="statusText">Загрузка статуса...</span>
+                    <span class="current-time" id="currentTime"></span>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3>Наш адрес</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> переулок Челиева, дом 17, лит. А, офис 207, Санкт-Петербург</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Контакты</h3>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+79533503697">+7 (953) 350-36-97</a></p>
+                        <p><i class="fas fa-globe"></i> <a href="http://il-grand.spb.ru/" target="_blank">http://il-grand.spb.ru/</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>О лаборатории</h3>
+                    <p>Наша лаборатория ООО «ИЛ«ГРАНД» оказывает полный перечень услуг по испытанию строительных материалов как в лабораторных условиях, так и на строительной площадке согласно требованиям нормативной документации, а так же услуги электролаборатории.</p>
+                </div>
+            </div>
+
+            <!-- Tab 3 - Team -->
+            <div id="tab3" class="tab-content">
+                <h2 style="color: var(--light-purple); margin-bottom: 25px; font-size: 28px; text-shadow: 0 2px 15px rgba(0,0,0,0.7);">Над проектом старались</h2>
+                
+                <div class="team-container">
+                    <div class="team-member">
+                        <div class="member-icon"><i class="fas fa-user"></i></div>
+                        <div class="member-name">Татьяна Молодцова</div>
+                        <p>Руководитель испытательной лаборатории</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-icon"><i class="fas fa-user"></i></div>
+                        <div class="member-name">Яна Владимировна</div>
+                        <p>Специалист по сертификации</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-icon"><i class="fas fa-user"></i></div>
+                        <div class="member-name">Леонид Станиславович</div>
+                        <p>Главный инженер-испытатель</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Order Modal -->
+        <div id="orderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Заказ услуги</h3>
+                    <button class="close-btn">&times;</button>
+                </div>
+                
+                <div class="phone-number">
+                    <div class="phone-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>+7 (953) 350-36-97</div>
+                </div>
+                
+                <p style="text-align: center; margin-bottom: 20px; color: var(--light-purple);">Позвоните нам или оставьте заявку, и мы свяжемся с вами</p>
+                
+                <div class="order-form">
+                    <div class="form-group">
+                        <label for="serviceName">Вы хотите заказать:</label>
+                        <input type="text" id="serviceName" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Адрес проведения работ:</label>
+                        <textarea id="address" rows="3" placeholder="Введите адрес, где необходимо провести работы"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientName">Ваше имя:</label>
+                        <input type="text" id="clientName" placeholder="Введите ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientPhone">Ваш телефон:</label>
+                        <input type="tel" id="clientPhone" placeholder="Введите ваш телефон">
+                    </div>
+                    
+                    <button class="submit-btn">Отправить заявку</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="copyright">
+                    &copy; 2023 ООО «Испытательная лаборатория «Гранд». Все права защищены.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Switching
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding tab content
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Service Cards Modal
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const serviceName = card.getAttribute('data-service');
+                document.getElementById('serviceName').value = serviceName;
+                document.getElementById('modalTitle').textContent = `Заказ: ${serviceName}`;
+                document.getElementById('orderModal').style.display = 'flex';
+            });
+        });
+
+        // Close Modal
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            document.getElementById('orderModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('orderModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Form Submission
+        document.querySelector('.submit-btn').addEventListener('click', () => {
+            const service = document.getElementById('serviceName').value;
+            const address = document.getElementById('address').value;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            
+            if (!address || !name || !phone) {
+                alert('Пожалуйста, заполните все поля формы');
+                return;
+            }
+            
+            // In a real application, here would be an AJAX request to send the data
+            alert(`Спасибо, ${name}! Ваша заявка на услугу "${service}" принята. Мы свяжемся с вами по телефону ${phone} в ближайшее время.`);
+            document.getElementById('orderModal').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('address').value = '';
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+        });
+
+        // Функция для обновления времени
+        function updateCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            
+            document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Функция для проверки статуса работы
+        function updateWorkStatus() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const statusElement = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            
+            // Время работы с 10:00 до 19:00
+            const workStart = 10;
+            const workEnd = 19;
+            
+            if (currentHour >= workStart && currentHour < workEnd) {
+                // Открыто
+                statusElement.classList.remove('closed');
+                statusElement.classList.add('open');
+                statusText.textContent = 'Открыто';
+                
+                // Рассчитываем, когда закроется
+                const closeTime = new Date(now);
+                closeTime.setHours(workEnd, 0, 0, 0);
+                
+                // Разница в миллисекундах
+                const timeDiff = closeTime - now;
+                
+                // Конвертируем в часы и минуты
+                const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60));
+                const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                // Добавляем информацию о времени до закрытия
+                if (hoursLeft > 0) {
+                    statusText.textContent = `Открыто • Закроется через ${hoursLeft} ч ${minutesLeft} мин`;
+                } else if (minutesLeft > 0) {
+                    statusText.textContent = `Открыто • Закроется через ${minutesLeft} мин`;
+                } else {
+                    statusText.textContent = `Открыто • Закроется через несколько минут`;
+                }
+            } else {
+                // Закрыто
+                statusElement.classList.remove('open');
+                statusElement.classList.add('closed');
+                
+                // Рассчитываем, когда откроется
+                const openTime = new Date(now);
+                
+                // Если сейчас время после закрытия (после 19:00), открытие будет завтра в 10:00
+                if (currentHour >= workEnd) {
+                    openTime.setDate(openTime.getDate() + 1);
+                }
+                openTime.setHours(workStart, 0, 0, 0);
+                
+                // Разница в миллисекундах
+                const timeDiff = openTime - now;
+                
+                // Конвертируем в часы и минуты
+                const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60));
+                const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                if (hoursLeft > 0) {
+                    statusText.textContent = `Закрыто • Откроется через ${hoursLeft} ч ${minutesLeft} мин`;
+                } else if (minutesLeft > 0) {
+                    statusText.textContent = `Закрыто • Откроется через ${minutesLeft} мин`;
+                } else {
+                    statusText.textContent = `Закрыто • Скоро откроемся`;
+                }
+            }
+            
+            // Обновляем текущее время
+            updateCurrentTime();
+        }
+
+        // Инициализация статуса при загрузке страницы
+        updateWorkStatus();
+        
+        // Обновляем статус каждую минуту
+        setInterval(updateWorkStatus, 60000);
+        
+        // Обновляем текущее время каждую секунду
+        setInterval(updateCurrentTime, 1000);
+    </script>
+</body>
+</html>
